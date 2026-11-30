@@ -1,10 +1,16 @@
 # Ruleline｜链上规则翻译官
 
-## 公网演示与当前状态（2026-11-27）
+## Buildathon submission
+
+Ruleline turns plain-language rules into verifiable cross-chain actions. In a verified testnet run on November 25, 2026, a 10 RCAMP transfer on Ethereum Sepolia triggered the RuleMonitor on Lasna. Its callback paused withdrawals in the Sepolia test vault. The [testnet evidence](docs/2026-11-25-成功链路.md) lists all three transactions and the deployed contract addresses.
+
+The [online demo](https://ruleline-blush.vercel.app/) and [91-second demo video](https://github.com/Ashton798/ruleline/releases/tag/demo-2026-11-27) show the original rule workflow. The site labels its separate simulation. The [event-driven AI prototype](docs/事件驱动AI原型.md) gives the model event context and validates its proposed action in an on-chain gate. The prototype was tested locally with simulated chains. Its full AI decision and second callback await live testnet verification.
+
+## 公网演示与当前状态
 
 - 网站：<https://ruleline-blush.vercel.app/>；演示视频（1 分 31 秒）：<https://github.com/Ashton798/ruleline/releases/tag/demo-2026-11-27>。
-- 网站提供独立模拟演示；模拟不代表真实链上交易。此前一次真实测试已观察到源链转账和回调请求，但目标金库回调是否执行仍未确认，不应称为完整闭环。
-- 测试网 Sepolia 的 RCAMP 转账示例：[源交易](https://sepolia.etherscan.io/tx/0xae2fe000cf8dcbe8c7a23b32a121a1edb171c115072c9ba86bdce28cbcce74c3)。这只证明对应的源交易，不能证明目标回调成功。其他交易、合约及回调证据需要逐条核实后再补充。
+- 网站提供独立模拟演示。[11 月 25 日的真实测试记录](docs/2026-11-25-成功链路.md)列出同一笔 10 RCAMP 源转账、Lasna 请求回调和 Sepolia 金库暂停的交易及合约地址。
+- 事件驱动 AI 原型已在本地模拟网络测试，真实测试网的 AI 决策写入及后续回调仍待验证。[原型说明](docs/事件驱动AI原型.md)
 - 当前代码保留测试金库防止重复回调、每次提款与累计提款限额；其余用户确认流程仍然需要钱包本人操作。监听在请求一次回调后退订，失败不会自动重试。
 - 网页的部署构建使用 `web/contract-artifacts/` 中的编译结果，修改 Solidity 后请运行 `forge build` 并重新生成其中的 ABI 和部署字节码。2026-11-27 本地复测：19 项合约测试与 50 项 Node 子测试通过，前端构建成功；这些是本地验证，不能替代真实回调验证。
 - 服务端代码由 Vercel Functions 承载，密钥只通过服务端环境变量配置，不会写入前端或仓库。网站使用智谱 AI；服务商额度或网络不可用时接口如实报告错误，不会把本地规则匹配当作 AI。网站运营者应设置服务商消费上限，并继续完善访问保护与限流。
@@ -127,3 +133,7 @@ npm.cmd run agent
 - https://dev.reactive.network/callback-contracts
 - https://dev.reactive.network/economy
 - https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/omni/src/micro-demos
+
+## License
+
+Ruleline's original source code is available under the [MIT License](LICENSE). Third-party dependencies and media assets retain their respective rights and license terms.
